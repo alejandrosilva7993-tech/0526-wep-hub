@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEP — Impresión de etiquetas ASN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/primeicons@7.0.0/primeicons.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bento.css">
+  <link rel="stylesheet" href="wep-topbar.css?v=44">
+  <link rel="stylesheet" href="wep-sidebar.css?v=11">
+  <link rel="stylesheet" href="wep-asn-print.css?v=7">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 14px;
+      color: #00263a;
+      background: #fafafa;
+    }
+
+    .wep-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .wep-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wep-shell">
+
+    <!-- TOP BAR — Figma 1:668 + bento -->
+    <header class="wep-topbar">
+      <div class="wep-topbar__bar">
+        <div class="wep-topbar__left">
+          <div class="wep-topbar__left-tools">
+            <div class="wep-topbar__sidebar-zone">
+              <div class="solutions-wrap">
+            <button
+              type="button"
+              class="solutions-btn"
+              id="solutions-toggle"
+              aria-label="Solutions"
+              aria-expanded="false"
+              aria-haspopup="dialog"
+              aria-controls="solutions-panel"
+            >
+              <svg class="solutions-btn__icon" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill="currentColor" d="M1.697 16c-.467 0-.866-.166-1.198-.499A1.633 1.633 0 0 1 0 14.303c0-.467.166-.866.499-1.198a1.633 1.633 0 0 1 1.198-.499c.467 0 .866.166 1.198.499.332.332.498.731.498 1.198 0 .467-.166.866-.498 1.198A1.633 1.633 0 0 1 1.697 16ZM8 16c-.467 0-.866-.166-1.198-.499A1.633 1.633 0 0 1 6.303 14.303c0-.467.166-.866.499-1.198A1.633 1.633 0 0 1 8 12.606c.467 0 .866.166 1.198.499.332.332.498.731.498 1.198 0 .467-.166.866-.498 1.198A1.633 1.633 0 0 1 8 16Zm6.303 0c-.467 0-.866-.166-1.198-.499a1.633 1.633 0 0 1-.499-1.198c0-.467.167-.866.499-1.198a1.633 1.633 0 0 1 1.198-.499c.467 0 .866.166 1.198.499.332.332.499.731.499 1.198 0 .467-.167.866-.499 1.198A1.633 1.633 0 0 1 14.303 16ZM1.697 9.697c-.467 0-.866-.167-1.198-.499A1.633 1.633 0 0 1 0 8c0-.467.166-.866.499-1.198a1.633 1.633 0 0 1 1.198-.499c.467 0 .866.166 1.198.499C3.228 7.134 3.394 7.533 3.394 8c0 .467-.166.866-.499 1.198a1.633 1.633 0 0 1-1.198.499ZM8 9.697c-.467 0-.866-.167-1.198-.499A1.633 1.633 0 0 1 6.303 8c0-.467.166-.866.499-1.198A1.633 1.633 0 0 1 8 6.303c.467 0 .866.166 1.198.499C9.531 7.134 9.697 7.533 9.697 8c0 .467-.166.866-.499 1.198A1.633 1.633 0 0 1 8 9.697Zm6.303 0c-.467 0-.866-.167-1.198-.499A1.633 1.633 0 0 1 12.606 8c0-.467.167-.866.499-1.198a1.633 1.633 0 0 1 1.198-.499c.467 0 .866.166 1.198.499.332.332.499.731.499 1.198 0 .467-.167.866-.499 1.198a1.633 1.633 0 0 1-1.198.499ZM1.697 3.394c-.467 0-.866-.167-1.198-.499A1.633 1.633 0 0 1 0 1.697C0 1.23.166.83.499.498A1.633 1.633 0 0 1 1.697 0c.467 0 .866.166 1.198.498.332.332.498.732.498 1.199 0 .467-.166.866-.498 1.198a1.633 1.633 0 0 1-1.198.499ZM8 3.394c-.467 0-.866-.167-1.198-.499A1.633 1.633 0 0 1 6.303 1.697c0-.467.166-.867.498-1.199A1.633 1.633 0 0 1 8 0c.467 0 .866.166 1.198.498.332.332.499.732.499 1.199 0 .467-.167.866-.499 1.198A1.633 1.633 0 0 1 8 3.394Zm6.303 0c-.467 0-.866-.167-1.198-.499a1.633 1.633 0 0 1-.499-1.198c0-.467.167-.867.499-1.199A1.633 1.633 0 0 1 14.303 0c.467 0 .866.166 1.198.498.332.332.499.732.499 1.199 0 .467-.167.866-.499 1.198a1.633 1.633 0 0 1-1.198.499Z"/>
+              </svg>
+            </button>
+            <div class="solutions-panel solutions-panel--compact" id="solutions-panel" role="dialog" aria-modal="true" aria-labelledby="solutions-panel-title">
+              <div class="solutions-panel__header">
+                <h2 class="solutions-panel__title" id="solutions-panel-title">Solutions Portfolio</h2>
+              </div>
+              <div class="sol-section">
+                <p class="sol-section__label">Products</p>
+                <div class="sol-product-row">
+                  <button type="button" class="sol-product-pill">
+                    <span class="sol-product-pill__logo" aria-hidden="true">
+                      <img src="logo-ops-wep-bg.svg" class="sol-product-pill__logo-bg" alt="">
+                      <img src="logo-ops-icon.svg" class="sol-product-pill__logo-icon" alt="">
+                    </span>
+                    <span class="sol-product-pill__name">OPS</span>
+                  </button>
+                  <button type="button" class="sol-product-pill">
+                    <span class="sol-product-pill__logo" aria-hidden="true">
+                      <img src="logo-tep-bg.svg" class="sol-product-pill__logo-bg" alt="">
+                      <img src="logo-tep-icon.svg" class="sol-product-pill__logo-icon" alt="">
+                    </span>
+                    <span class="sol-product-pill__name">TEP</span>
+                  </button>
+                  <button type="button" class="sol-product-pill">
+                    <span class="sol-product-pill__logo" aria-hidden="true">
+                      <img src="logo-ct-bg.svg" class="sol-product-pill__logo-bg" alt="">
+                      <img src="logo-ct-icon.svg" class="sol-product-pill__logo-icon" alt="">
+                    </span>
+                    <span class="sol-product-pill__name">CT</span>
+                  </button>
+                </div>
+              </div>
+              <hr class="sol-divider">
+              <div class="sol-section sol-section--ms">
+                <p class="sol-section__label">Microservices</p>
+                <div class="sol-ms-groups-grid">
+                  <div class="sol-ms-group">
+                    <p class="sol-ms-group__heading">
+                      <span class="sol-ms-group__icon-wrap" data-domain="warehouse" aria-hidden="true"><i class="pi pi-warehouse"></i></span>Warehouse
+                    </p>
+                    <div class="sol-ms-links">
+                      <a href="#" class="sol-ms-link">Planning</a>
+                      <a href="#" class="sol-ms-link">Picking</a>
+                      <a href="#" class="sol-ms-link">Packstation</a>
+                      <a href="#" class="sol-ms-link">Order</a>
+                      <a href="#" class="sol-ms-link">Cargo Assembly</a>
+                      <a href="#" class="sol-ms-link">Cargo Loader</a>
+                      <a href="#" class="sol-ms-link">Appointments</a>
+                    </div>
+                  </div>
+                  <div class="sol-ms-group">
+                    <p class="sol-ms-group__heading">
+                      <span class="sol-ms-group__icon-wrap" data-domain="transport" aria-hidden="true"><i class="pi pi-truck"></i></span>Transport
+                    </p>
+                    <div class="sol-ms-links">
+                      <a href="#" class="sol-ms-link">Routing</a>
+                      <a href="#" class="sol-ms-link">Shipment</a>
+                      <a href="#" class="sol-ms-link">CMR</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+            </div>
+
+          <span class="wep-topbar__wep-app sol-product-pill__logo" aria-hidden="true">
+            <img src="logo-ops-wep-bg.svg" class="sol-product-pill__logo-bg" alt="">
+            <img src="logo-wep-icon.svg" class="sol-product-pill__logo-icon" alt="">
+          </span>
+          </div>
+
+          <div class="wep-topbar__brand">
+            <span class="wep-topbar__brand-title">Warehouse</span>
+            <span class="wep-topbar__brand-sub">Efficiency and productivity</span>
+          </div>
+        </div>
+
+        <div class="wep-topbar__spacer"></div>
+
+        <label class="wep-topbar__search">
+          <input type="search" placeholder="Búsqueda en WEP" aria-label="Búsqueda en WEP">
+          <img src="icon-search.svg" alt="" class="wep-topbar__search-icon">
+        </label>
+
+        <div class="wep-topbar__actions">
+          <button type="button" class="wep-topbar__action-btn wep-topbar__bell" aria-label="Notificaciones">
+            <img src="icon-bell-inner.svg" alt="" class="wep-topbar__bell-shape">
+          </button>
+          <button type="button" class="wep-topbar__action-btn wep-topbar__help" aria-label="Ayuda">
+            <span class="material-symbols-outlined wep-topbar__help-icon" aria-hidden="true">help</span>
+          </button>
+          <button type="button" class="wep-topbar__action-btn wep-topbar__settings" aria-label="Configuración">
+            <img src="icon-settings-inner.svg" alt="" class="wep-topbar__settings-inner">
+          </button>
+          <img src="icon-user.svg" alt="" class="wep-topbar__avatar" aria-hidden="true">
+        </div>
+      </div>
+    </header>
+
+    <div class="wep-body">
+      <!-- SIDEBAR — Figma 1:565 -->
+      <nav class="wep-sidebar" id="wep-sidebar" aria-label="Navegación principal">
+        <div class="wep-sidebar__collapse-row">
+          <button
+            type="button"
+            class="wep-sidebar__toggle"
+            id="sidebar-toggle"
+            aria-controls="wep-sidebar"
+            aria-expanded="false"
+            aria-label="Expandir menú"
+          >
+            <i class="pi pi-chevron-left wep-sidebar__toggle-chevron" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="wep-sidebar__nav">
+        <button type="button" class="wep-sidebar__item" aria-label="Inicio">
+          <img src="icon-01-home.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Inicio</span>
+        </button>
+        <button type="button" class="wep-sidebar__item wep-sidebar__item--active" aria-label="Configuración" aria-current="page">
+          <img src="icon-02-settings-active-bg.svg" alt="" class="wep-sidebar__active-bg">
+          <img src="icon-02-settings.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Configuración</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Catálogos">
+          <img src="icon-03.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Catálogos</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Recibo">
+          <img src="icon-11.svg" alt="" class="wep-sidebar__icon wep-sidebar__icon--compact">
+          <span class="wep-sidebar__label">Recibo</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Surtido">
+          <img src="icon-04.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Surtido</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Reubicar">
+          <img src="icon-05.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Reubicar</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Reportes">
+          <img src="icon-06.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Reportes</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Tareas">
+          <img src="icon-07.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Tareas</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Inventario">
+          <img src="icon-08.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Inventario</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Planeación">
+          <img src="icon-09.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Planeación</span>
+        </button>
+        <button type="button" class="wep-sidebar__item" aria-label="Embarque">
+          <img src="icon-10.svg" alt="" class="wep-sidebar__icon">
+          <span class="wep-sidebar__label">Embarque</span>
+        </button>
+        </div>
+      </nav>
+
+      <main class="main">
+        <div class="asn-page">
+          <header class="page-header">
+            <h1 class="page-header__title">Impresión de etiquetas ASN</h1>
+            <div class="page-header__divider"></div>
+          </header>
+
+          <form class="form-asn" action="#" method="get">
+            <div class="form-row">
+              <div class="mode-toggle" role="group" aria-label="Modo de impresión">
+                <button type="button" class="mode-toggle__btn mode-toggle__btn--active">Impresión por LPN</button>
+                <button type="button" class="mode-toggle__btn">Impresión por SubLPN</button>
+              </div>
+              <div class="field">
+                <label class="field__label" for="orden">Orden de Entrada</label>
+                <div class="field__control">
+                  <input type="text" id="orden" placeholder="Requerido" aria-required="true">
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__label" id="etiqueta-label">Etiqueta</span>
+                <button type="button" class="field__control" aria-labelledby="etiqueta-label">
+                  <span>Requerido</span>
+                  <img src="icon-expand-more.svg" alt="" class="field__chevron" aria-hidden="true">
+                </button>
+              </div>
+              <div class="field">
+                <span class="field__label" id="opciones-label">Opciones de Impresión</span>
+                <button type="button" class="field__control field__control--value" aria-labelledby="opciones-label">
+                  <span>ZPL</span>
+                  <img src="icon-expand-more.svg" alt="" class="field__chevron" aria-hidden="true">
+                </button>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-print" disabled>Imprimir</button>
+              <p class="info-note">
+                <img src="icon-info.svg?v=2" alt="" class="info-note__icon" aria-hidden="true">
+                El documento debe tener ASN a detalle cargado. Se imprimirán etiquetas por cada LPN del ASN.
+              </p>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="bento.js" defer></script>
+  <script src="wep-sidebar.js" defer></script>
+</body>
+</html>
